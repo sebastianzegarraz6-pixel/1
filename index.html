@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title></title> <!-- Sin nombre -->
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #000;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #container {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      font-size: 1rem; /* small text */
+      text-align: left;
+      line-height: 1.2;
+      white-space: pre-wrap;
+    }
+
+    #timer {
+      font-weight: bold;
+    }
+
+    #preMessage, #message, #phi {
+      display: none;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="container">
+  <div id="timer">30:00</div>
+  <div id="preMessage">Wait. Observe. The truth appears when time dictates it.</div>
+  <div id="message"></div>
+  <div id="phi">   Ф 306</div>
+</div>
+
+<script>
+  // Base64 exactly as you provided, to display as-is
+  const secretBase64 = `TsOtbWVybzogMDkxMjg3MzQ3NjQ1CkPDqGdpY28gOiBQaWVycmUKRW7DoXZhbGUgdW4gbWVuc2FqZSBhIDA5MTI4NzM0NzY0NSBkaWNpZW5kbyogIlBpZXJyZS4iIEd1YXJkYSBzaWxpZW5jaW8uIE9ic2VydmEgbG9zIHZhY2nDs3MgWSBsYSBlc3BlcmEsIHB1ZXMgbGEgcGFjaWVuw6FuaWNhIHJldmVsYSBsb3EgdWUgZWwgcnVpZG8gb2N1bHRhLg==`;
+
+  const timerDiv = document.getElementById('timer');
+  const preMessage = document.getElementById('preMessage');
+  const messageDiv = document.getElementById('message');
+  const phiDiv = document.getElementById('phi');
+
+  let countdown = 30 * 60; // 30 minutes in seconds
+
+  const interval = setInterval(() => {
+    countdown--;
+    if(countdown >= 0){
+      // Convert seconds to MM:SS format
+      const minutes = Math.floor(countdown / 60).toString().padStart(2, '0');
+      const seconds = (countdown % 60).toString().padStart(2, '0');
+      timerDiv.textContent = `${minutes}:${seconds}`;
+    } else {
+      clearInterval(interval);
+      timerDiv.style.display = 'none';
+      preMessage.style.display = 'block';
+      messageDiv.textContent = secretBase64; // show Base64 as-is
+      messageDiv.style.display = 'block';
+      phiDiv.style.display = 'block';
+    }
+  }, 1000);
+</script>
+
+</body>
+</html>
+
